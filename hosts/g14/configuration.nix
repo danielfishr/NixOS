@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -44,14 +44,38 @@
 
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
 
-  # Provide a graphical Bluetooth pairing tool for controllers.
-  services.blueman.enable = true;
+  services = {
+    # Provide a graphical Bluetooth pairing tool for controllers.
+    blueman.enable = true;
+
+    # The socket starts at boot and launches Cockpit when the page is opened.
+    cockpit = {
+      enable = true;
+      openFirewall = false;
+    };
+
+    immich = {
+      enable = true;
+      host = "0.0.0.0";
+      openFirewall = true;
+    };
+  };
+
+  # Restrict the administration page to the local machine.
+  systemd.sockets.cockpit.listenStreams = lib.mkForce [ "127.0.0.1:9090" "[::1]:9090" ];
+
+  # Retire the previously generated home-directory controls; use Cockpit instead.
+  systemd.tmpfiles.rules = [
+    "r /home/dan/immich-start.sh - - - -"
+    "r /home/dan/immich-stop.sh - - - -"
+  ];
 
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
     iwmenu
     (callPackage ../../packages/hypremoji.nix { })
     jellyfin-desktop
+    xdg-utils
     (makeDesktopItem {
       name = "iwmenu";
       desktopName = "Wi-Fi Networks";

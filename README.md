@@ -188,6 +188,7 @@ Spelling suggestions, HyprEmoji and the keyd mappings apply only to the G14.
 | `Super+M` | Open pwvucontrol, the PipeWire volume mixer |
 | `Super+Shift+E` | Exit Hyprland |
 | `Super+.` | Open HyprEmoji (G14 only) |
+| `Super+;` | Open the local Cockpit webpage (G14 only) |
 
 HyprEmoji opens in a floating window. If it appears partly off-screen, hold
 `Super` (the Windows key), then left-click and drag anywhere inside the window
@@ -195,6 +196,10 @@ to move it back into view. Hold `Super` and right-click and drag to resize it.
 
 Jellyfin Desktop is installed on the G14 and can be launched through Fuzzel
 with `Super+D`. No dedicated Jellyfin shortcut is configured.
+
+Immich Server is installed on the G14 without a dedicated keyboard shortcut.
+Open Cockpit with `Super+;` and search for `immich` under **Services** to
+control it. The available letter shortcuts below are unchanged.
 
 iwmenu is installed on the G14 as **Wi-Fi Networks** in Fuzzel (`Super+D`).
 No dedicated Wi-Fi shortcut is configured, so the available shortcuts below
@@ -309,6 +314,33 @@ These system-wide keyd mappings also work outside Hyprland.
 | `Ctrl+M` or `Caps Lock+M` | Return; overrides Control+M |
 
 ## G14
+
+### Cockpit
+
+Cockpit's socket starts automatically at boot and launches the web service on
+demand. Press `Super+;` to open `https://localhost:9090` in the default browser,
+then sign in as `dan`. The browser may ask you to accept Cockpit's locally
+generated certificate on the first visit. The page listens only on the G14's
+loopback addresses.
+
+Use **Services** to start, stop or restart services and inspect their logs.
+Search for `immich` to control `immich-server` and `immich-machine-learning`.
+Keep permanent service configuration and boot settings in NixOS configuration.
+After rebuilding, reload Hyprland or start a new session to activate the shortcut.
+
+### Immich Server
+
+The G14 uses the NixOS 26.11 package set and runs Immich Server with its managed
+PostgreSQL database, Redis cache and machine-learning service. It listens on
+port 2283 and is available to other devices on the local network at
+`http://<g14-address>:2283`. Immich stores its library and generated data under
+`/var/lib/immich`.
+
+Immich starts automatically at boot. Open Cockpit with `Super+;`, select
+**Services**, and search for `immich`. Start, stop or restart both
+`immich-server.service` and `immich-machine-learning.service` there;
+PostgreSQL and Redis remain managed system services. NixOS removes the old
+`~/immich-start.sh` and `~/immich-stop.sh` controls when applying this configuration.
 
 ### Aspell and Rofi
 

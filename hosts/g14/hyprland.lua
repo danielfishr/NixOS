@@ -5,6 +5,8 @@ end)
 
 -- Launch HyprEmoji with Windows+period.
 hl.bind("SUPER + period", hl.dsp.exec_cmd("hypremoji"))
+-- Open the local Cockpit administration page with Windows+semicolon.
+hl.bind("SUPER + semicolon", hl.dsp.exec_cmd("xdg-open https://localhost:9090"))
 hl.window_rule({
   match = { title = "^(HyprEmoji)$" },
   float = true,
