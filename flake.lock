@@ -55,7 +55,7 @@
         "type": "github"
       }
     },
-    "g14-nixpkgs": {
+    "immich-nixpkgs": {
       "locked": {
         "lastModified": 1796121032,
         "narHash": "sha256-ktTR7WJl5cgkvMsqlU7QSa49E9jg8R6MwjbjVrbWNc4=",
@@ -107,7 +107,7 @@
       "inputs": {
         "chromium-nixpkgs": "chromium-nixpkgs",
         "codex-desktop-linux": "codex-desktop-linux",
-        "g14-nixpkgs": "g14-nixpkgs",
+        "immich-nixpkgs": "immich-nixpkgs",
         "librewolf-nixpkgs": "librewolf-nixpkgs",
         "nixpkgs": "nixpkgs"
       }

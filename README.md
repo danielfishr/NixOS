@@ -318,10 +318,10 @@ These system-wide keyd mappings also work outside Hyprland.
 ### Cockpit
 
 Cockpit's socket starts automatically at boot and launches the web service on
-demand. Press `Super+;` to open `https://localhost:9090` in the default browser,
-then sign in as `dan`. The browser may ask you to accept Cockpit's locally
-generated certificate on the first visit. The page listens only on the G14's
-loopback addresses.
+demand. Press `Super+;` to open `http://localhost:9090` in the default browser,
+then sign in as `dan`. Local HTTP and HTTPS origins are allowed; HTTPS uses a
+locally generated certificate. The page listens only on the G14's loopback
+addresses.
 
 Use **Services** to start, stop or restart services and inspect their logs.
 Search for `immich` to control `immich-server` and `immich-machine-learning`.
@@ -330,8 +330,11 @@ After rebuilding, reload Hyprland or start a new session to activate the shortcu
 
 ### Immich Server
 
-The G14 uses the NixOS 26.11 package set and runs Immich Server with its managed
-PostgreSQL database, Redis cache and machine-learning service. It listens on
+The G14 keeps the working NixOS 26.05 base and graphics stack, with supported
+Immich and Redis supplied by a separate NixOS 26.11 package pin. Redis stays on
+that version to read the database written by the earlier 26.11 generation.
+It runs Immich Server
+with its managed PostgreSQL database, Redis cache and machine-learning service. It listens on
 port 2283 and is available to other devices on the local network at
 `http://<g14-address>:2283`. Immich stores its library and generated data under
 `/var/lib/immich`.
