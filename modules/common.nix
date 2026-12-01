@@ -285,6 +285,7 @@ in
     nodejs_24
     playerctl
     procps
+    pwvucontrol
     pyright
     python3
     ripgrep

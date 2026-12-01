@@ -150,8 +150,10 @@ Waybar starts hidden and overlays windows when shown, so it reserves no screen
 space and toggling it does not resize windows. Both hosts use the shared settings
 in `config/waybar/config.jsonc` and `config/waybar/style.css`. The bar displays
 workspaces, the date/time, CPU and memory usage, network status, volume, battery
-status (where available), and a system tray. Clicking the volume toggles mute.
-Battery colours indicate low charge; they do not send notifications.
+status (where available), and a system tray. Clicking the volume opens
+pwvucontrol, right-clicking it toggles mute, and scrolling over it adjusts the
+volume in 5% steps. Battery colours indicate low charge; they do not send
+notifications.
 
 After changing the configuration, rebuild and start a new Hyprland session.
 Add new files under `config/waybar/` to Git before rebuilding with the flake.
@@ -183,6 +185,7 @@ Spelling suggestions, HyprEmoji and the keyd mappings apply only to the G14.
 | `Super+D` | Open Fuzzel, the application launcher |
 | `Super+S` | Fuzzy switch to an open app/window |
 | `Super+E` | Open Files |
+| `Super+M` | Open pwvucontrol, the PipeWire volume mixer |
 | `Super+Shift+E` | Exit Hyprland |
 | `Super+.` | Open HyprEmoji (G14 only) |
 
@@ -273,20 +276,20 @@ session to activate the binding.
 
 ### Available Super shortcuts
 
-These Windows-key combinations were checked against the repository and all
-56 bindings in the running G14 Hyprland session on 2026-11-22:
+These Windows-key combinations are unassigned in the current repository
+configuration:
 
 | Shortcuts | Status |
 | --- | --- |
-| `Super+A`, `Super+G`, `Super+I`, `Super+M` | Unassigned |
+| `Super+A`, `Super+G`, `Super+I` | Unassigned |
 | `Super+N`, `Super+R`, `Super+T`, `Super+U` | Unassigned |
 | `Super+W`, `Super+Y`, `Super+Z` | Unassigned |
 
 The other Super+A-Z combinations are assigned. In particular, `Super+C` runs
-spelling suggestions, `Super+S` switches windows and `Super+X` dismisses the
-latest notification. For Super+Shift+A-Z, only `Super+Shift+E` (exit Hyprland)
-and `Super+Shift+J` (toggle split direction) are assigned; the other letters
-are unassigned.
+spelling suggestions, `Super+M` opens the volume mixer, `Super+S` switches
+windows and `Super+X` dismisses the latest notification. For Super+Shift+A-Z,
+only `Super+Shift+E` (exit Hyprland) and `Super+Shift+J` (toggle split
+direction) are assigned; the other letters are unassigned.
 
 Hyper (`Ctrl+Shift+Alt+Super`) is a different modifier combination. Hyprland
 has no configured Hyper bindings. However, keyd's `Ctrl+M` to Return mapping

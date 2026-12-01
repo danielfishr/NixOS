@@ -74,6 +74,7 @@ hl.animation({ leaf = "workspaces", enabled = false })
 --   Super+D                  Open Fuzzel, the application launcher
 --   Super+S                  Fuzzy switch to an open app/window
 --   Super+E                  Open Files, the configured file manager
+--   Super+M                  Open the PipeWire volume mixer
 --   Super+Shift+E            Exit Hyprland (end the session)
 --
 -- Windows and layout:
@@ -127,6 +128,7 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hypr-window-switcher"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("pwvucontrol"))
 -- NixOS wraps GTK applications, changing Waybar's process name.
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill -USR1 -x 'waybar|[.]waybar-wrapped'"))
 hl.bind(mainMod .. " + O", hl.dsp.focus({ last = true }))

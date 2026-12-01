@@ -36,7 +36,9 @@
   "pulseaudio": {
     "format": "Vol {volume}%",
     "format-muted": "Muted",
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    "scroll-step": 5,
+    "on-click": "pwvucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
   "battery": {
     "interval": 30,
