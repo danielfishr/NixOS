@@ -3,8 +3,8 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("hyprctl setcursor Adwaita 24")
 end)
 
--- Launch HyprEmoji with Hyper+period.
-hl.bind("CTRL + SHIFT + ALT + SUPER + period", hl.dsp.exec_cmd("hypremoji"))
+-- Launch HyprEmoji with Windows+period.
+hl.bind("SUPER + period", hl.dsp.exec_cmd("hypremoji"))
 hl.window_rule({
   match = { title = "^(HyprEmoji)$" },
   float = true,

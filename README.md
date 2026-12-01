@@ -93,7 +93,7 @@ so use the targeted commands above for browser-only updates. Nix documents
 
 ## Rider
 
-Both hosts install Rider 2026.3.0.1 using `packages/rider.nix`. This pins the
+Both hosts install Rider 2026.3.0.2 using `packages/rider.nix`. This pins the
 official JetBrains Linux downloads and checksums independently of the system
 Nixpkgs revision while retaining Nixpkgs' Rider packaging and runtime setup.
 The optional native Microsoft authentication broker is unavailable: it requires
@@ -184,7 +184,11 @@ Spelling suggestions, HyprEmoji and the keyd mappings apply only to the G14.
 | `Super+S` | Fuzzy switch to an open app/window |
 | `Super+E` | Open Files |
 | `Super+Shift+E` | Exit Hyprland |
-| `Hyper+.` | Open HyprEmoji (G14 only) |
+| `Super+.` | Open HyprEmoji (G14 only) |
+
+HyprEmoji opens in a floating window. If it appears partly off-screen, hold
+`Super` (the Windows key), then left-click and drag anywhere inside the window
+to move it back into view. Hold `Super` and right-click and drag to resize it.
 
 Jellyfin Desktop is installed on the G14 and can be launched through Fuzzel
 with `Super+D`. No dedicated Jellyfin shortcut is configured.
@@ -285,8 +289,7 @@ and `Super+Shift+J` (toggle split direction) are assigned; the other letters
 are unassigned.
 
 Hyper (`Ctrl+Shift+Alt+Super`) is a different modifier combination. Hyprland
-uses `Hyper+.` for HyprEmoji on the G14 and has no configured A-Z Hyper
-bindings. However, keyd's `Ctrl+M` to Return mapping
+has no configured Hyper bindings. However, keyd's `Ctrl+M` to Return mapping
 means `Hyper+M` should not be treated as an available literal M chord.
 The availability table above is specifically for Super (the Windows key).
 Individual applications can define additional keys; this audit covers

@@ -1,15 +1,15 @@
 { curl, fetchurl, jetbrains, libsecret, stdenv }:
 
 let
-  version = "2026.3.0.1";
+  version = "2026.3.0.2";
   sources = {
     x86_64-linux = {
       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
-      hash = "sha256-MPvT4Ac8WHzbMclJcWAWn2ncgzuVAGt4fYsVWeNDDao=";
+      hash = "sha256-0+hDE1lw1IxYAzaQIpv1llSXq1seEbrBuecHQyMiA7c=";
     };
     aarch64-linux = {
       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}-aarch64.tar.gz";
-      hash = "sha256-bqa3XTaQmbZ9VXjkjG3HBvmNhk9cgN+9IPdN8if94Xs=";
+      hash = "sha256-tqIpzdrqKS6CFNv66aZw3Qp6FpPD6vpswF+dvUjHZoU=";
     };
   };
 in
@@ -26,7 +26,12 @@ jetbrains.rider.overrideAttrs (previous: {
     # The bundled Android debugger agent runs on the device, not the host.
     "liblog.so"
   ];
+  meta = previous.meta // {
+    # Nixpkgs marks its older Rider source insecure for CVE-2026-111497.
+    # JetBrains fixed it in 2026.3.0.1; this override packages 2026.3.0.2.
+    knownVulnerabilities = [ ];
+  };
   passthru = previous.passthru // {
-    buildNumber = "263.7307.325";
+    buildNumber = "263.7307.355";
   };
 })

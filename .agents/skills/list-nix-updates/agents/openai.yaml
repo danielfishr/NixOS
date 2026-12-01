@@ -1,0 +1,4 @@
+interface:
+  display_name: "List Nix Updates"
+  short_description: "Compare G14 package pins with available updates"
+  default_prompt: "Use $list-nix-updates to audit application updates for the G14 configuration."
