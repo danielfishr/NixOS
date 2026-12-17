@@ -9,6 +9,15 @@
   ];
 
   networking.hostName = "g14";
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 3000 ];
+
+  # Update the CLI independently of the desktop and system pins.
+  nixpkgs.overlays = [
+    (final: _: { codex = final.callPackage ../../packages/codex-cli.nix { }; })
+  ];
+
+  virtualisation.docker.enable = true;
+  users.users.dan.extraGroups = [ "docker" ];
 
   # iwmenu talks to iwd; NetworkManager still manages IP addresses and DNS.
   networking.networkmanager = {
@@ -45,6 +54,11 @@
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
 
   services = {
+    tailscale = {
+      enable = true;
+      extraSetFlags = [ "--operator=dan" "--ssh" ];
+    };
+
     # Provide a graphical Bluetooth pairing tool for controllers.
     blueman.enable = true;
 
@@ -70,14 +84,18 @@
   # The empty entry clears the package unit's inherited wildcard listener.
   systemd.sockets.cockpit.listenStreams = lib.mkForce [ "" "127.0.0.1:9090" "[::1]:9090" ];
 
-  # Retire the previously generated home-directory controls; use Cockpit instead.
   systemd.tmpfiles.rules = [
+    # ChatGPT on iOS probes SSH hosts with PATH=/usr/bin:/bin and uname -s.
+    "L /usr/bin/uname - - - - ${pkgs.coreutils}/bin/uname"
+
+    # Retire the previously generated home-directory controls; use Cockpit instead.
     "r /home/dan/immich-start.sh - - - -"
     "r /home/dan/immich-stop.sh - - - -"
   ];
 
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
+    gh
     iwmenu
     (callPackage ../../packages/hypremoji.nix { })
     jellyfin-desktop

@@ -165,7 +165,10 @@ in
     hyprland.enable = true;
     nano.enable = false;
     waybar.enable = true;
-    zsh.enable = true;
+    zsh = {
+      enable = true;
+      autosuggestions.enable = true;
+    };
 
     neovim = {
       enable = true;

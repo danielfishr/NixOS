@@ -47,6 +47,28 @@ selected host architecture. Run
 `codex` in a terminal, or launch **ChatGPT Community** from Fuzzel. The desktop
 package uses OpenAI's signed Linux application payload.
 
+Both hosts use the `codex-desktop-linux` input pinned in `flake.lock`. Run
+`nix flake update codex-desktop-linux` to update the desktop app independently.
+
+The G14 pins Codex CLI 0.178.0 in `packages/codex-cli.nix`. To update it,
+change the version and archive hash together. The package checks the installed
+CLI version during the build. The VM uses the CLI from Nixpkgs.
+
+## G14 development and remote access
+
+Docker is enabled on the G14. The `dan` account belongs to the `docker` group.
+Log out and back in after the first rebuild to pick up the new group membership.
+Run `docker info` to check access.
+
+The G14 sets `dan` as the Tailscale operator. Run `tailscale up` to sign in
+and `tailscale systray` to open the Waybar tray menu. From a device allowed
+by the tailnet policy, connect over Tailscale SSH with `ssh dan@g14` or use
+the G14’s Tailscale IP. The G14 provides `/usr/bin/uname` so ChatGPT on iOS
+can identify the host during its SSH check.
+
+The G14 firewall allows TCP port 3000 on `tailscale0`. To reach a development
+server over the tailnet, have it listen on the G14’s Tailscale IP and port 3000.
+
 ## Browsers and independent updates
 
 Both hosts include Chromium (the open-source browser, not Google Chrome) and
@@ -190,6 +212,9 @@ Spelling suggestions, HyprEmoji and the keyd mappings apply only to the G14.
 | `Super+.` | Open HyprEmoji (G14 only) |
 | `Super+;` | Open the local Cockpit webpage (G14 only) |
 
+On both hosts, Zsh suggests commands from history as you type in Kitty or
+another terminal. This uses existing Zsh key bindings and adds no Hyper shortcut.
+
 HyprEmoji opens in a floating window. If it appears partly off-screen, hold
 `Super` (the Windows key), then left-click and drag anywhere inside the window
 to move it back into view. Hold `Super` and right-click and drag to resize it.
@@ -200,6 +225,12 @@ with `Super+D`. No dedicated Jellyfin shortcut is configured.
 Immich Server is installed on the G14 without a dedicated keyboard shortcut.
 Open Cockpit with `Super+;` and search for `immich` under **Services** to
 control it. The available letter shortcuts below are unchanged.
+
+Docker, Tailscale and Tailscale SSH have no dedicated keyboard shortcuts.
+See [G14 development and remote access](#g14-development-and-remote-access).
+
+GitHub CLI is installed on the G14 without a dedicated keyboard shortcut. Run
+`gh auth login` in a terminal to authenticate it.
 
 iwmenu is installed on the G14 as **Wi-Fi Networks** in Fuzzel (`Super+D`).
 No dedicated Wi-Fi shortcut is configured, so the available shortcuts below
