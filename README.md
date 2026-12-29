@@ -178,6 +178,7 @@ bar and notification daemon running.
 | Caps Lock and Ctrl+M remapping | keyd | [System-wide mappings](#caps-lock-and-control-g14) |
 | Monitor layout, scaling and display profiles | DMS and Hyprland | `Super+,` → Displays, with wdisplays available separately |
 | Display brightness | DMS and brightnessctl | `Super+G` or brightness keys |
+| Battery indicator | DMS and UPower | Top bar shows the charge percentage and charging state |
 | Control Centre and power profiles | DMS and power-profiles-daemon | `Super+G` |
 | Wi-Fi and wired networking | DMS, NetworkManager and iwd | `Super+G` or [iwmenu](#wi-fi-menu-iwmenu) |
 | Bluetooth pairing | DMS and BlueZ | `Super+G` or Blueman |

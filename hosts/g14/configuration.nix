@@ -56,6 +56,9 @@
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
 
   services = {
+    # DMS reads the laptop battery percentage and charging state through UPower.
+    upower.enable = true;
+
     tailscale = {
       enable = true;
       extraSetFlags = [ "--operator=dan" "--ssh" ];
