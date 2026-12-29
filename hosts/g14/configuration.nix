@@ -1,7 +1,8 @@
-{ immichPackage, immichRedisPackage, lib, pkgs, ... }:
+{ dms, immichPackage, immichRedisPackage, lib, pkgs, ... }:
 
 {
   imports = [
+    dms.nixosModules.default
     ../../modules/common.nix
     ../../modules/spelling.nix
     ./hardware-configuration.nix
@@ -26,6 +27,7 @@
   };
 
   programs = {
+    dank-material-shell.enable = true;
     steam = {
       # Install Steam and its NixOS integration only on the gaming laptop.
       enable = true;
@@ -84,14 +86,47 @@
   # The empty entry clears the package unit's inherited wildcard listener.
   systemd.sockets.cockpit.listenStreams = lib.mkForce [ "" "127.0.0.1:9090" "[::1]:9090" ];
 
-  systemd.tmpfiles.rules = [
+  # Seed writable preferences once. Rebuilds preserve changes made in DMS.
+  systemd.tmpfiles.rules = let
+    initialSettings = pkgs.writeText "dms-settings.json" (builtins.toJSON {
+      configVersion = 52;
+      barConfigs = [{
+        id = "default";
+        name = "Main Bar";
+        enabled = true;
+        visible = true;
+        position = 0;
+        screenPreferences = [ "all" ];
+        leftWidgets = [ "launcherButton" "focusedWindow" ];
+        centerWidgets = [ ];
+        rightWidgets = [ "systemTray" "battery" "controlCenterButton" "notificationButton" "clock" ];
+      }];
+      dockConfigs = [{
+        id = "dock";
+        name = "Dock";
+        enabled = true;
+        position = 1;
+        mode = "compact";
+        autoHide = true;
+        magnification = true;
+        groupByApp = true;
+      }];
+    });
+    fragments = [ "colors" "outputs" "layout" "animations" "cursor" "input" "binds-user" "windowrules" ];
+  in [
+    "d /home/dan/.config/dms 0700 dan users -"
+    "C /home/dan/.config/dms/settings.json 0600 dan users - ${initialSettings}"
+    "d /home/dan/.config/hypr/dms 0755 dan users -"
+    # DMS recognises binds.lua as the base for overrides in binds-user.lua.
+    "L /home/dan/.config/hypr/dms/binds.lua - - - - /etc/hypr/dms-binds.lua"
+
     # ChatGPT on iOS probes SSH hosts with PATH=/usr/bin:/bin and uname -s.
     "L /usr/bin/uname - - - - ${pkgs.coreutils}/bin/uname"
 
     # Retire the previously generated home-directory controls; use Cockpit instead.
     "r /home/dan/immich-start.sh - - - -"
     "r /home/dan/immich-stop.sh - - - -"
-  ];
+  ] ++ map (name: "f /home/dan/.config/hypr/dms/${name}.lua 0644 dan users -") fragments;
 
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
@@ -124,5 +159,6 @@
     };
   };
 
+  environment.etc."hypr/dms-binds.lua".source = ./dms-binds.lua;
   environment.etc."hypr/host.lua".text = builtins.readFile ./hyprland.lua;
 }

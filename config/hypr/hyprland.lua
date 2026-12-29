@@ -1,12 +1,6 @@
 local mainMod = "SUPER"
 local terminal = "kitty"
-local menu = "fuzzel"
 local fileManager = "files-app"
-
-hl.on("hyprland.start", function()
-  hl.exec_cmd("mako")
-  hl.exec_cmd("waybar --config /etc/xdg/waybar/config.jsonc --style /etc/xdg/waybar/style.css")
-end)
 
 hl.env("NIXOS_OZONE_WL", "1")
 
@@ -71,10 +65,8 @@ hl.animation({ leaf = "workspaces", enabled = false })
 --
 -- Applications and session:
 --   Super+Return             Open Kitty
---   Super+D                  Open Fuzzel, the application launcher
 --   Super+S                  Fuzzy switch to an open app/window
 --   Super+E                  Open Files, the configured file manager
---   Super+M                  Open the PipeWire volume mixer
 --   Super+Shift+E            Exit Hyprland (end the session)
 --
 -- Windows and layout:
@@ -84,10 +76,6 @@ hl.animation({ leaf = "workspaces", enabled = false })
 --   Super+V                  Toggle floating mode
 --   Super+P                  Toggle pseudotiling
 --   Super+Shift+J            Toggle the active dwindle split direction
---
--- Bar and notifications:
---   Super+B                  Show/hide Waybar (starts hidden; no reserved space)
---   Super+X                  Dismiss the latest Mako notification
 --
 -- Focus and workspaces:
 --   Super+Left / Super+H     Focus the window to the left
@@ -125,15 +113,10 @@ hl.animation({ leaf = "workspaces", enabled = false })
 
 -- Applications and session controls.
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hypr-window-switcher"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("pwvucontrol"))
--- NixOS wraps GTK applications, changing Waybar's process name.
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill -USR1 -x 'waybar|[.]waybar-wrapped'"))
 hl.bind(mainMod .. " + O", hl.dsp.focus({ last = true }))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("makoctl dismiss"))
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exit())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))

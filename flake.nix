@@ -2,11 +2,16 @@
   description = "Dan's NixOS configurations";
 
   inputs = {
+    dms = {
+      url = "github:duxlabs-dev/dux-shell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     codex-desktop-linux = {
       url = "github:ilysenko/codex-desktop-linux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    javascript-nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     # Supported Immich without upgrading the working desktop/graphics stack.
     immich-nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     # Independent pins: updating one browser does not update the system or the other.
@@ -14,13 +19,14 @@
     librewolf-nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   };
 
-  outputs = { codex-desktop-linux, nixpkgs, immich-nixpkgs, chromium-nixpkgs, librewolf-nixpkgs, ... }:
+  outputs = { dms, codex-desktop-linux, nixpkgs, javascript-nixpkgs, immich-nixpkgs, chromium-nixpkgs, librewolf-nixpkgs, ... }:
     let
       mkHost = nixpkgsInput: system: configuration: nixpkgsInput.lib.nixosSystem {
         inherit system;
         modules = [ configuration ];
         specialArgs = {
-          inherit codex-desktop-linux;
+          inherit dms codex-desktop-linux;
+          javascriptPackages = javascript-nixpkgs.legacyPackages.${system};
           immichPackage = immich-nixpkgs.legacyPackages.${system}.immich;
           immichRedisPackage = immich-nixpkgs.legacyPackages.${system}.redis;
           browserPackages = {

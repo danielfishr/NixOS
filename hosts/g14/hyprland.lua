@@ -1,6 +1,5 @@
--- Use each connected display's preferred mode with native 1x scaling.
 hl.on("hyprland.start", function()
-  hl.exec_cmd("hyprctl setcursor Adwaita 24")
+  hl.exec_cmd("dms run")
 end)
 
 -- Launch HyprEmoji with Windows+period.
@@ -20,6 +19,7 @@ hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
+-- Fallback for displays without a DMS profile.
 hl.monitor({
   output = "",
   mode = "preferred",
@@ -33,3 +33,19 @@ hl.config({
     border_size = 4,
   },
 })
+
+hl.layer_rule({ match = { namespace = "^dms:.*" }, no_anim = true })
+
+-- User-writable settings take precedence over the shared defaults.
+-- Hyprland resolves the main symlink into /nix/store before searching for modules.
+local configHome = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
+package.path = configHome .. "/hypr/?.lua;" .. package.path
+require("dms.colors")
+require("dms.outputs")
+require("dms.layout")
+require("dms.animations")
+require("dms.cursor")
+require("dms.input")
+require("dms.binds")
+require("dms.binds-user")
+require("dms.windowrules")

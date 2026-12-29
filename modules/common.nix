@@ -1,4 +1,4 @@
-{ browserPackages, codex-desktop-linux, config, pkgs, ... }:
+{ browserPackages, codex-desktop-linux, config, javascriptPackages, pkgs, ... }:
 
 let
   napNvim = pkgs.vimUtils.buildVimPlugin {
@@ -164,10 +164,20 @@ in
     };
     hyprland.enable = true;
     nano.enable = false;
-    waybar.enable = true;
     zsh = {
       enable = true;
       autosuggestions.enable = true;
+      interactiveShellInit = ''
+        autoload -Uz history-search-end
+        zle -N history-beginning-search-backward-end history-search-end
+        zle -N history-beginning-search-forward-end history-search-end
+
+        # Handle both normal and application cursor keys.
+        bindkey '^[[A' history-beginning-search-backward-end
+        bindkey '^[[B' history-beginning-search-forward-end
+        bindkey '^[OA' history-beginning-search-backward-end
+        bindkey '^[OB' history-beginning-search-forward-end
+      '';
     };
 
     neovim = {
@@ -242,9 +252,6 @@ in
     ${config.environment.etc."hypr/host.lua".text}
   '';
 
-  environment.etc."xdg/waybar/config.jsonc".source = ../config/waybar/config.jsonc;
-  environment.etc."xdg/waybar/style.css".source = ../config/waybar/style.css;
-
   systemd.tmpfiles.rules = [
     "d /home/dan/.config 0755 dan users -"
     "d /home/dan/.config/hypr 0755 dan users -"
@@ -262,6 +269,7 @@ in
     bibata-cursors
     btop
     brightnessctl
+    javascriptPackages.bun
     codex
     codex-desktop-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
     csharp-ls
@@ -282,10 +290,9 @@ in
     libreoffice-qt
     ltex-ls-plus
     lua-language-server
-    mako
     mpv
     nautilus
-    nodejs_24
+    javascriptPackages.nodejs_26
     playerctl
     procps
     pwvucontrol

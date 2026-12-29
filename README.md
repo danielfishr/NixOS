@@ -44,7 +44,7 @@ It prints `Hello world` when Neovim starts.
 
 The system includes both the Codex CLI and the Linux desktop app for the
 selected host architecture. Run
-`codex` in a terminal, or launch **ChatGPT Community** from Fuzzel. The desktop
+`codex` in a terminal, or launch **ChatGPT Community** from the application launcher. The desktop
 package uses OpenAI's signed Linux application payload.
 
 Both hosts use the `codex-desktop-linux` input pinned in `flake.lock`. Run
@@ -61,7 +61,7 @@ Log out and back in after the first rebuild to pick up the new group membership.
 Run `docker info` to check access.
 
 The G14 sets `dan` as the Tailscale operator. Run `tailscale up` to sign in
-and `tailscale systray` to open the Waybar tray menu. From a device allowed
+and `tailscale systray` to open the system tray menu. From a device allowed
 by the tailnet policy, connect over Tailscale SSH with `ssh dan@g14` or use
 the G14’s Tailscale IP. The G14 provides `/usr/bin/uname` so ChatGPT on iOS
 can identify the host during its SSH check.
@@ -72,7 +72,7 @@ server over the tailnet, have it listen on the G14’s Tailscale IP and port 300
 ## Browsers and independent updates
 
 Both hosts include Chromium (the open-source browser, not Google Chrome) and
-LibreWolf. Launch them from Fuzzel or run `chromium` / `librewolf` in a terminal.
+LibreWolf. Launch them from the application launcher or run `chromium` / `librewolf` in a terminal.
 Firefox remains available.
 
 Each browser uses its own Nixpkgs input pinned in `flake.lock`:
@@ -148,28 +148,72 @@ In mpv, Space toggles pause, Left/Right seek, `f` toggles fullscreen and `q`
 quits. The player also provides mouse controls over the video.
 
 The G14 also includes Jellyfin Desktop (`pkgs.jellyfin-desktop`). Launch
-Jellyfin Desktop from Fuzzel and enter your Jellyfin server address to connect.
+Jellyfin Desktop from the application launcher and enter your Jellyfin server address to connect.
 
 ## Hyprland
 
-Shared Hyprland settings are managed in `config/hypr/hyprland.lua`. Display
-settings specific to this virtual machine live in
-`hosts/utm-on-mac14/hyprland.lua`. Nix combines both into the managed
-`~/.config/hypr/hyprland.lua`. After applying the system configuration, log out
-and select **Hyprland** from GDM's session menu.
+Both hosts use Hyprland with the dwindle layout, a British keyboard and natural
+scrolling. Nix combines [shared Lua](config/hypr/hyprland.lua) with the
+[G14](hosts/g14/hyprland.lua) or [UTM](hosts/utm-on-mac14/hyprland.lua)
+configuration. See [Shortcuts](#shortcuts) for the complete binding list.
 
-See [Shortcuts](#shortcuts) for all configured bindings. Their source is
-`config/hypr/hyprland.lua`; the G14 spelling shortcut is managed in
-`hosts/g14/hyprland.lua`.
+### G14 desktop
 
-Both G14 and UTM-on-Mac14 use Apple-style natural scrolling for mouse wheels
-and touchpads.
+[Dux Modular Shell](https://duxlabs.dev/docs/dms/overview) (DMS) starts with
+Hyprland. After applying this change with `./apply-g14.sh dms`, save your work,
+log out and start a fresh Hyprland session. A reload alone leaves the previous
+bar and notification daemon running.
 
-Mako has no other notification keyboard shortcuts configured. To dismiss all
-notifications from a terminal, run `makoctl dismiss --all`.
+| Function | Provider on G14 | Shortcut or access |
+| --- | --- | --- |
+| Window placement, focus and workspaces | Hyprland | `Super+H/J/K/L`, `Super+1–9` or `Super+0`, [window controls](#windows-and-layout) |
+| Workspace overview | DMS Hyprland overview | `Super+Ctrl+Up` |
+| Switch desktops | Hyprland | Three-finger horizontal swipe or `Super+Tab` / `Super+Shift+Tab` |
+| Find an open window by title | hypr-window-switcher and Fuzzel | `Super+S` |
+| Launch apps and search | DMS Spotlight | `Super+Space` or `Super+D` |
+| Top bar, focused window, tray and clock | DMS Bar | `Super+B` toggles the first bar |
+| Dock and running apps | DMS Dock | Move to the bottom edge or open Settings → Dock |
+| Desktop preferences and window rules | DMS Settings and Hyprland | `Super+,` |
+| Keyboard, mouse and trackpad | Hyprland and libinput | `Super+,` → Input |
+| Caps Lock and Ctrl+M remapping | keyd | [System-wide mappings](#caps-lock-and-control-g14) |
+| Monitor layout, scaling and display profiles | DMS and Hyprland | `Super+,` → Displays, with wdisplays available separately |
+| Display brightness | DMS and brightnessctl | `Super+G` or brightness keys |
+| Control Centre and power profiles | DMS and power-profiles-daemon | `Super+G` |
+| Wi-Fi and wired networking | DMS, NetworkManager and iwd | `Super+G` or [iwmenu](#wi-fi-menu-iwmenu) |
+| Bluetooth pairing | DMS and BlueZ | `Super+G` or Blueman |
+| Sound output, microphone and mixing | DMS and PipeWire | `Super+M` opens output controls, `Super+G` for inputs, launch pwvucontrol for advanced routing |
+| Playback and volume | DMS, playerctl and wpctl | [Hardware keys](#hardware-keys) |
+| Notification Centre and history | DMS | `Super+Shift+N` toggles the centre, `Super+X` dismisses the latest notification |
+| Lock screen and idle preferences | DMS | `Super+Alt+L` locks, `Super+,` for idle settings |
+| Appearance, app themes and cursor | DMS, Matugen and Hyprland | `Super+,` → Appearance. App support varies |
+| Wallpaper | DMS wallpaper browser | `Super+Y` |
+| Resource monitoring | DMS system monitor and btop | Open the monitor in DMS or run `btop` |
+| Screenshots | grim, slurp and wl-clipboard | `Print` for a region, `Super+Print` for all displays |
+| Files and terminal | Nautilus and Kitty | `Super+E` and `Super+Return` |
+| Emoji and British spelling | HyprEmoji and Aspell with Rofi | `Super+.` and `Super+C` |
+| Local administration | Cockpit | `Super+;` |
+
+Nix seeds a top bar and a compact, auto-hiding bottom Dock in
+`~/.config/dms/settings.json` only if the file is absent. Existing preferences
+win. The bar shows the focused window title. File and Edit menus stay inside
+applications.
+
+The main Lua file is a Nix-managed symlink. DMS can save changes under
+`~/.config/hypr/dms/` for colours, outputs, layout, animations, cursor, input,
+extra shortcuts and window rules. These files load after the repository defaults
+and survive rebuilds. Back up both directories to carry personal settings to a
+new installation. The [G14 shortcut preset](hosts/g14/dms-binds.lua)
+provides the base for DMS overrides in `binds-user.lua`. It replaces upstream
+shortcuts to preserve the existing workspace and window controls. Avoid
+`dms setup`, which replaces the main configuration. See the [upstream integration guide](https://duxlabs.dev/docs/dms/compositors).
+
+### UTM desktop
+
+Mako handles UTM notifications. To dismiss all notifications from a terminal,
+run `makoctl dismiss --all`.
 
 Waybar starts hidden and overlays windows when shown, so it reserves no screen
-space and toggling it does not resize windows. Both hosts use the shared settings
+space and toggling it does not resize windows. UTM uses the settings
 in `config/waybar/config.jsonc` and `config/waybar/style.css`. The bar displays
 workspaces, the date/time, CPU and memory usage, network status, volume, battery
 status (where available), and a system tray. Clicking the volume opens
@@ -196,35 +240,44 @@ sudo NIXOS_LABEL=utm-sharing nixos-rebuild switch --flake .#utm-on-mac14 --impur
 
 `Super` means the Windows key. `Hyper` means holding `Ctrl+Shift+Alt+Super`
 together; no dedicated Hyper key is configured. Letter keys below do not need
-Shift unless it is explicitly listed. Hyprland shortcuts apply to both hosts;
-Spelling suggestions, HyprEmoji and the keyd mappings apply only to the G14.
+Shift unless it is explicitly listed. Shortcuts apply to both hosts unless a host is specified.
+The [G14 desktop table](#g14-desktop) groups the same bindings by function.
 
 ### Applications and session
+
+Bun and Node.js are command-line tools on both hosts. Neither has a configured shortcut.
 
 | Shortcut | Action |
 | --- | --- |
 | `Super+Return` | Open Kitty |
-| `Super+D` | Open Fuzzel, the application launcher |
+| `Super+D` | Open DMS Spotlight (G14) or Fuzzel (UTM) |
 | `Super+S` | Fuzzy switch to an open app/window |
 | `Super+E` | Open Files |
-| `Super+M` | Open pwvucontrol, the PipeWire volume mixer |
+| `Super+M` | Open DMS audio output controls (G14) or pwvucontrol (UTM) |
+| `Super+Space` | Open DMS Spotlight (G14 only) |
+| `Super+,` | Focus or toggle DMS Settings (G14 only) |
+| `Super+G` | Toggle Control Centre (G14 only) |
+| `Super+Y` | Toggle the wallpaper browser (G14 only) |
+| `Super+Alt+L` | Lock the session with DMS (G14 only) |
 | `Super+Shift+E` | Exit Hyprland |
 | `Super+.` | Open HyprEmoji (G14 only) |
 | `Super+;` | Open the local Cockpit webpage (G14 only) |
 
 On both hosts, Zsh suggests commands from history as you type in Kitty or
-another terminal. This uses existing Zsh key bindings and adds no Hyper shortcut.
+another terminal. Press `Up` for older commands starting with what you typed
+and `Down` for newer matches. The faded suggestion is excluded from the search.
+With an empty command line, the arrows browse the full history.
 
 HyprEmoji opens in a floating window. If it appears partly off-screen, hold
 `Super` (the Windows key), then left-click and drag anywhere inside the window
 to move it back into view. Hold `Super` and right-click and drag to resize it.
 
-Jellyfin Desktop is installed on the G14 and can be launched through Fuzzel
+Jellyfin Desktop is installed on the G14 and can be launched through Spotlight
 with `Super+D`. No dedicated Jellyfin shortcut is configured.
 
 Immich Server is installed on the G14 without a dedicated keyboard shortcut.
 Open Cockpit with `Super+;` and search for `immich` under **Services** to
-control it. The available letter shortcuts below are unchanged.
+control it.
 
 Docker, Tailscale and Tailscale SSH have no dedicated keyboard shortcuts.
 See [G14 development and remote access](#g14-development-and-remote-access).
@@ -232,7 +285,7 @@ See [G14 development and remote access](#g14-development-and-remote-access).
 GitHub CLI is installed on the G14 without a dedicated keyboard shortcut. Run
 `gh auth login` in a terminal to authenticate it.
 
-iwmenu is installed on the G14 as **Wi-Fi Networks** in Fuzzel (`Super+D`).
+iwmenu is installed on the G14 as **Wi-Fi Networks** in Spotlight (`Super+D`).
 No dedicated Wi-Fi shortcut is configured, so the available shortcuts below
 are unchanged.
 
@@ -261,6 +314,8 @@ are unchanged.
 | `Super+0` | Switch to workspace 10 |
 | `Super+F1` through `Super+F9` | Move the active window to workspace 1 through 9 |
 | `Super+F10` | Move the active window to workspace 10 |
+| `Super+Ctrl+Up` | Toggle DMS workspace overview (G14 only) |
+| Three-finger horizontal swipe | Switch workspaces (G14 only) |
 | `Super+Tab` | Next existing workspace |
 | `Super+Shift+Tab` | Previous existing workspace |
 
@@ -268,8 +323,9 @@ are unchanged.
 
 | Shortcut | Action |
 | --- | --- |
-| `Super+B` | Show/hide Waybar; it starts hidden and reserves no space |
-| `Super+X` | Dismiss the latest Mako notification |
+| `Super+B` | Toggle the first DMS bar (G14) or Waybar (UTM) |
+| `Super+X` | Dismiss the latest notification in DMS (G14) or Mako (UTM) |
+| `Super+Shift+N` | Toggle Notification Centre (G14 only) |
 
 ### Screenshots
 
@@ -312,20 +368,14 @@ session to activate the binding.
 
 ### Available Super shortcuts
 
-These Windows-key combinations are unassigned in the current repository
-configuration:
-
-| Shortcuts | Status |
+| Host | Unassigned Super letters |
 | --- | --- |
-| `Super+A`, `Super+G`, `Super+I` | Unassigned |
-| `Super+N`, `Super+R`, `Super+T`, `Super+U` | Unassigned |
-| `Super+W`, `Super+Y`, `Super+Z` | Unassigned |
+| Both | `A`, `I`, `N`, `R`, `T`, `U`, `W`, `Z` |
+| UTM only, in addition | `C`, `G`, `Y` |
 
-The other Super+A-Z combinations are assigned. In particular, `Super+C` runs
-spelling suggestions, `Super+M` opens the volume mixer, `Super+S` switches
-windows and `Super+X` dismisses the latest notification. For Super+Shift+A-Z,
-only `Super+Shift+E` (exit Hyprland) and `Super+Shift+J` (toggle split
-direction) are assigned; the other letters are unassigned.
+`Super+N` remains free. For `Super+Shift` plus a letter, both hosts use
+`E` (exit) and `J` (toggle split). G14 also uses `N` (Notification Centre).
+All other shifted letters are unassigned in the repository.
 
 Hyper (`Ctrl+Shift+Alt+Super`) is a different modifier combination. Hyprland
 has no configured Hyper bindings. However, keyd's `Ctrl+M` to Return mapping
@@ -408,17 +458,8 @@ Fuzzel launcher. NetworkManager uses iwd for Wi-Fi; NetworkManager continues
 to manage IP addresses, DNS and wired connections. The Mac VM retains its
 existing networking backend.
 
-Build and apply the configuration from this repository:
-
-```sh
-./build-g14.sh
-./apply-g14.sh iwmenu
-```
-
-Applying changes the Wi-Fi backend and may temporarily disconnect Wi-Fi.
-Existing networks may ask for their password again. Apply locally on the G14.
-
-Open **Wi-Fi Networks** from Fuzzel with `Super+D`, or run:
+Use Control Centre (`Super+G`) for everyday connections. For the standalone
+menu, open **Wi-Fi Networks** from Spotlight with `Super+D`, or run:
 
 ```sh
 iwmenu --launcher fuzzel
