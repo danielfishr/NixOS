@@ -1,5 +1,13 @@
 # Repository Instructions
 
+## README Maintenance
+
+Keep `README.md` up to date in the same change as any repository change that
+affects the documentation. Update the file structure and links when files move,
+and revise affected host descriptions, package details, commands and workflows
+when their behaviour changes. Remove obsolete instructions and verify that
+documented paths and examples still match the repository.
+
 ## Shortcut Documentation
 
 When installing or uninstalling an application through this repository's

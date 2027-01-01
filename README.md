@@ -1,9 +1,59 @@
 # NixOS configuration
 
 Configurations for the `utm-on-mac14` ARM64 UTM virtual machine and the
-`g14` x86_64 laptop. Both use the shared modules listed in
-`modules/common.nix`. Hardware, hostnames and display settings live under
-`hosts/<host>/`.
+`g14` x86_64 laptop.
+
+## File structure
+
+[flake.nix](flake.nix) selects the [G14](hosts/g14/configuration.nix) or
+[UTM](hosts/utm-on-mac14/configuration.nix) configuration. Both hosts import
+[modules/common.nix](modules/common.nix). Start there for changes that should
+reach both machines, or follow the imports in a host's `configuration.nix`
+for changes specific to that machine.
+
+```text
+.
+├── flake.nix                 Inputs, hosts, primary user and development shells
+├── flake.lock                Pinned input revisions shared by both hosts
+├── hosts/
+│   ├── g14/                  Laptop hardware, services and desktop
+│   └── utm-on-mac14/         VM hardware, SPICE integration and Waybar
+├── modules/                  NixOS modules imported by the hosts
+├── config/
+│   ├── dms/                  Initial G14 bar and dock settings
+│   ├── hypr/                 Shared Hyprland Lua and Bash window switcher
+│   ├── nvim/                 Neovim startup Lua
+│   ├── spelling/             Python spelling suggestions for G14
+│   └── waybar/               UTM bar layout and CSS
+├── packages/                 Codex CLI, HyprEmoji and Rider definitions
+├── scripts/                  Shared build, apply and lock-file scripts
+├── AGENTS.md                 Rules for maintaining shortcut documentation
+└── .agents/skills/           Read-only G14 package update audit
+```
+
+The root scripts `build-<host>.sh`, `apply-<host>.sh`, `create-lock-<host>.sh`
+and `update-lock-<host>.sh` pass the host name to the matching script in
+[scripts/](scripts/). An update changes the shared lock file and applies the
+selected host.
+
+### Where to make changes
+
+Each host directory contains `configuration.nix` for imports, hostname and
+`system.stateVersion`, `hardware-configuration.nix` for detected hardware and
+filesystems, and `hyprland.lua` for host-specific display and session settings.
+
+| Area | Shared files in [modules/](modules/) | G14 additions in [hosts/g14/](hosts/g14/) |
+| --- | --- | --- |
+| Boot and system maintenance | `boot.nix`, `nix.nix` | `laptop.nix` for graphics and power management |
+| Account, locale and shell | `users.nix`, `locale.nix`, `shell.nix` | `keyboard.nix` for keyd remapping |
+| Desktop and shortcuts | `desktop.nix`, `hyprland.nix` | `desktop.nix` for DMS and desktop apps, `dms-binds.lua` for bindings |
+| Applications and development | `applications.nix`, `development.nix`, `neovim.nix` | `development.nix` for Docker, GitHub CLI and the Codex CLI override |
+| Networking | `networking.nix` | `networking.nix` for iwd, Tailscale and the Wi-Fi menu |
+| Services and gaming | — | `services.nix` for Immich, Redis and Cockpit, `gaming.nix` for Steam and controllers |
+
+G14 also imports [modules/spelling.nix](modules/spelling.nix) directly.
+UTM configures its VM services and loads the [Waybar files](config/waybar/)
+in its host configuration.
 
 ## Repository maintenance
 
