@@ -1,4 +1,4 @@
-{ config, dms, dms-greeter, pkgs, primaryUser, ... }:
+{ config, dms, dms-greeter, options, pkgs, primaryUser, ... }:
 
 {
   imports = [
@@ -13,7 +13,17 @@
     configHome = config.users.users.${primaryUser.name}.home;
   };
 
-  programs.dank-material-shell.enable = true;
+  programs.dank-material-shell = {
+    enable = true;
+    # Spotlight hardcodes Ctrl+N/P to jump between sections. Match Ctrl+J/K.
+    package = options.programs.dank-material-shell.package.default.overrideAttrs (old: {
+      postInstall = old.postInstall + ''
+        substituteInPlace "$out/share/quickshell/dms/Modals/DLauncherV2/SpotlightLauncherContent.qml" \
+          --replace-fail 'root.controller.selectNextSection();' 'root.controller.selectNext();' \
+          --replace-fail 'root.controller.selectPreviousSection();' 'root.controller.selectPrevious();'
+      '';
+    });
+  };
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
 
   # DMS reads the laptop battery percentage and charging state through UPower.

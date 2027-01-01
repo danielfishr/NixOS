@@ -343,6 +343,11 @@ Bun and Node.js are command-line tools on both hosts. Neither has a configured s
 | `Super+.` | Open HyprEmoji (G14 only) |
 | `Super+;` | Open the local Cockpit webpage (G14 only) |
 
+On the G14, open DMS Spotlight with `Super+D` or `Super+Space`. Press
+`Ctrl+N` for the next result or `Ctrl+P` for the previous result. The
+[G14 desktop configuration](hosts/g14/desktop.nix) overrides Spotlight’s
+default section jumps for these keys.
+
 On both hosts, Zsh suggests commands from history as you type in Kitty or
 another terminal. Press `Up` for older commands starting with what you typed
 and `Down` for newer matches. The faded suggestion is excluded from the search.
