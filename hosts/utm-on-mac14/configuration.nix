@@ -7,6 +7,8 @@
   ];
 
   networking.hostName = "utm-on-mac14";
+  system.stateVersion = "26.05";
+
   services.spice-vdagentd.enable = true;
   programs.waybar.enable = true;
   environment.systemPackages = [ pkgs.mako ];

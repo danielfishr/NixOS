@@ -1,9 +1,29 @@
 # NixOS configuration
 
 Configurations for the `utm-on-mac14` ARM64 UTM virtual machine and the
-`g14` x86_64 laptop. Both share packages and desktop settings in
-`modules/common.nix`; hardware, hostnames and display settings live under
+`g14` x86_64 laptop. Both use the shared modules listed in
+`modules/common.nix`. Hardware, hostnames and display settings live under
 `hosts/<host>/`.
+
+## Repository maintenance
+
+Run `nix develop` on either host for nixfmt, Statix, deadnix, ShellCheck,
+shfmt, StyLua, Ruff and nvd. To check the configurations and window switcher
+without activating either host, run:
+
+```sh
+nix flake check --all-systems --no-build
+nix develop -c shellcheck -s bash config/hypr/window-switcher.sh
+```
+
+The shared account name and Git email live in `primaryUser` in `flake.nix`.
+Each host keeps its own installation compatibility setting in
+`hosts/<host>/configuration.nix` (`system.stateVersion`).
+
+Both hosts run weekly Nix garbage collection with `--delete-older-than 30d`.
+This removes old profile generations and unreferenced store paths.
+The systemd-boot menu lists up to 15 NixOS generations. This limit does
+not guarantee that 15 generations survive garbage collection.
 
 ## Apply
 
@@ -126,7 +146,7 @@ in that file using the
 Add the package file to Git before rebuilding the flake:
 
 ```sh
-git add packages/rider.nix modules/common.nix README.md
+git add packages/rider.nix modules/development.nix README.md
 ./build-g14.sh
 ./apply-g14.sh rider-update
 ```
@@ -193,10 +213,10 @@ bar and notification daemon running.
 | Emoji and British spelling | HyprEmoji and Aspell with Rofi | `Super+.` and `Super+C` |
 | Local administration | Cockpit | `Super+;` |
 
-Nix seeds a top bar and a compact, auto-hiding bottom Dock in
-`~/.config/dms/settings.json` only if the file is absent. Existing preferences
-win. The bar shows the focused window title. File and Edit menus stay inside
-applications.
+On G14, Nix copies [the default DMS settings](config/dms/settings.json) to
+`~/.config/dms/settings.json` only if the file is absent. The defaults include
+a top bar and a compact, auto-hiding bottom dock. The bar shows the focused
+window title. File and Edit menus stay inside applications.
 
 The main Lua file is a Nix-managed symlink. DMS can save changes under
 `~/.config/hypr/dms/` for colours, outputs, layout, animations, cursor, input,
@@ -423,8 +443,7 @@ port 2283 and is available to other devices on the local network at
 Immich starts automatically at boot. Open Cockpit with `Super+;`, select
 **Services**, and search for `immich`. Start, stop or restart both
 `immich-server.service` and `immich-machine-learning.service` there;
-PostgreSQL and Redis remain managed system services. NixOS removes the old
-`~/immich-start.sh` and `~/immich-stop.sh` controls when applying this configuration.
+PostgreSQL and Redis remain managed system services.
 
 ### Aspell and Rofi
 

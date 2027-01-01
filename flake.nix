@@ -26,6 +26,10 @@
         modules = [ configuration ];
         specialArgs = {
           inherit dms codex-desktop-linux;
+          primaryUser = {
+            name = "dan";
+            email = "danielfisher@outlook.com";
+          };
           javascriptPackages = javascript-nixpkgs.legacyPackages.${system};
           immichPackage = immich-nixpkgs.legacyPackages.${system}.immich;
           immichRedisPackage = immich-nixpkgs.legacyPackages.${system}.redis;
@@ -36,6 +40,23 @@
         };
       };
     in {
+      devShells = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system:
+        let pkgs = nixpkgs.legacyPackages.${system};
+        in {
+          default = pkgs.mkShell {
+            packages = with pkgs; [
+              nixfmt
+              statix
+              deadnix
+              shellcheck
+              shfmt
+              stylua
+              ruff
+              nvd
+            ];
+          };
+        });
+
       nixosConfigurations = {
         utm-on-mac14 = mkHost nixpkgs "aarch64-linux" ./hosts/utm-on-mac14/configuration.nix;
         g14 = mkHost nixpkgs "x86_64-linux" ./hosts/g14/configuration.nix;

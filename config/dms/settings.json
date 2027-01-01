@@ -1,0 +1,39 @@
+{
+  "barConfigs": [
+    {
+      "centerWidgets": [],
+      "enabled": true,
+      "id": "default",
+      "leftWidgets": [
+        "launcherButton",
+        "focusedWindow"
+      ],
+      "name": "Main Bar",
+      "position": 0,
+      "rightWidgets": [
+        "systemTray",
+        "battery",
+        "controlCenterButton",
+        "notificationButton",
+        "clock"
+      ],
+      "screenPreferences": [
+        "all"
+      ],
+      "visible": true
+    }
+  ],
+  "configVersion": 52,
+  "dockConfigs": [
+    {
+      "autoHide": true,
+      "enabled": true,
+      "groupByApp": true,
+      "id": "dock",
+      "magnification": true,
+      "mode": "compact",
+      "name": "Dock",
+      "position": 1
+    }
+  ]
+}
