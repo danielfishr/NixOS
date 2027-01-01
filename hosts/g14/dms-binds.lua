@@ -8,7 +8,7 @@ hl.bind("SUPER + M", hl.dsp.exec_cmd("dms ipc call control-center openWith audio
 hl.bind("SUPER + B", hl.dsp.exec_cmd("dms ipc call bar toggle index 0"))
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("dms ipc call notifications toggle"))
 hl.bind("SUPER + X", hl.dsp.exec_cmd("dms ipc call notifications dismiss"))
-hl.bind("SUPER + CTRL + up", hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"))
+hl.bind("SUPER + W", hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"))
 hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("dms ipc call lock lock"))
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper"))
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })

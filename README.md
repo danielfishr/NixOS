@@ -243,7 +243,7 @@ fails, select the previous NixOS generation in the boot menu.
 | --- | --- | --- |
 | Login screen | DMS Greeter via greetd | At startup and after logout |
 | Window placement, focus and workspaces | Hyprland | `Super+H/J/K/L`, `Super+1–9` or `Super+0`, [window controls](#windows-and-layout) |
-| Workspace overview | DMS Hyprland overview | `Super+Ctrl+Up` |
+| Workspace overview | DMS Hyprland overview | `Super+W` |
 | Switch desktops | Hyprland | Three-finger horizontal swipe or `Super+Tab` / `Super+Shift+Tab` |
 | Find an open window by title | hypr-window-switcher and Fuzzel | `Super+S` |
 | Launch apps and search | DMS Spotlight | `Super+Space` or `Super+D` |
@@ -335,6 +335,8 @@ Bun and Node.js are command-line tools on both hosts. Neither has a configured s
 | `Super+E` | Open Files |
 | `Super+M` | Open DMS audio output controls (G14) or pwvucontrol (UTM) |
 | `Super+Space` | Open DMS Spotlight (G14 only) |
+| `Ctrl+N` | Select the next result in DMS Spotlight (G14 only) |
+| `Ctrl+P` | Select the previous result in DMS Spotlight (G14 only) |
 | `Super+,` | Focus or toggle DMS Settings (G14 only) |
 | `Super+G` | Toggle Control Centre (G14 only) |
 | `Super+Y` | Toggle the wallpaper browser (G14 only) |
@@ -342,11 +344,6 @@ Bun and Node.js are command-line tools on both hosts. Neither has a configured s
 | `Super+Shift+E` | Exit Hyprland |
 | `Super+.` | Open HyprEmoji (G14 only) |
 | `Super+;` | Open the local Cockpit webpage (G14 only) |
-
-On the G14, open DMS Spotlight with `Super+D` or `Super+Space`. Press
-`Ctrl+N` for the next result or `Ctrl+P` for the previous result. The
-[G14 desktop configuration](hosts/g14/desktop.nix) overrides Spotlight’s
-default section jumps for these keys.
 
 On both hosts, Zsh suggests commands from history as you type in Kitty or
 another terminal. Press `Up` for older commands starting with what you typed
@@ -399,7 +396,9 @@ are unchanged.
 | `Super+0` | Switch to workspace 10 |
 | `Super+F1` through `Super+F9` | Move the active window to workspace 1 through 9 |
 | `Super+F10` | Move the active window to workspace 10 |
-| `Super+Ctrl+Up` | Toggle DMS workspace overview (G14 only) |
+| `Super+W` | Toggle DMS workspace overview (G14 only) |
+| `Ctrl+N` | Focus the next workspace in the overview (G14 only) |
+| `Ctrl+P` | Focus the previous workspace in the overview (G14 only) |
 | Three-finger horizontal swipe | Switch workspaces (G14 only) |
 | `Super+Tab` | Next existing workspace |
 | `Super+Shift+Tab` | Previous existing workspace |

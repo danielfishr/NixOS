@@ -15,12 +15,23 @@
 
   programs.dank-material-shell = {
     enable = true;
-    # Spotlight hardcodes Ctrl+N/P to jump between sections. Match Ctrl+J/K.
     package = options.programs.dank-material-shell.package.default.overrideAttrs (old: {
       postInstall = old.postInstall + ''
-        substituteInPlace "$out/share/quickshell/dms/Modals/DLauncherV2/SpotlightLauncherContent.qml" \
-          --replace-fail 'root.controller.selectNextSection();' 'root.controller.selectNext();' \
-          --replace-fail 'root.controller.selectPreviousSection();' 'root.controller.selectPrevious();'
+        # The spotlight IPC command can open either layout. Match Ctrl+J/K in both.
+        for layout in LauncherContent SpotlightLauncherContent; do
+          substituteInPlace "$out/share/quickshell/dms/Modals/DLauncherV2/$layout.qml" \
+            --replace-fail 'controller.selectNextSection()' 'controller.selectNext()' \
+            --replace-fail 'controller.selectPreviousSection()' 'controller.selectPrevious()'
+        done
+
+        # Reuse the overview's arrow navigation, including wraparound on this monitor.
+        substituteInPlace "$out/share/quickshell/dms/Modules/WorkspaceOverlays/HyprlandOverview.qml" \
+          --replace-fail 'if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {' \
+            'const ctrl = event.modifiers === Qt.ControlModifier;
+                        const previous = event.key === Qt.Key_Left || (ctrl && event.key === Qt.Key_P);
+                        const next = event.key === Qt.Key_Right || (ctrl && event.key === Qt.Key_N);
+                        if (previous || next) {' \
+          --replace-fail 'if (event.key === Qt.Key_Left) {' 'if (previous) {'
       '';
     });
   };
