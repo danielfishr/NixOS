@@ -28,9 +28,15 @@
         substituteInPlace "$out/share/quickshell/dms/Modules/WorkspaceOverlays/HyprlandOverview.qml" \
           --replace-fail 'if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {' \
             'const ctrl = event.modifiers === Qt.ControlModifier;
-                        const previous = event.key === Qt.Key_Left || (ctrl && event.key === Qt.Key_P);
-                        const next = event.key === Qt.Key_Right || (ctrl && event.key === Qt.Key_N);
-                        if (previous || next) {' \
+                                // Navigation already focused the workspace. Confirm by dismissing the overview.
+                                if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || (ctrl && event.key === Qt.Key_M)) {
+                                    overviewScope.overviewOpen = false;
+                                    event.accepted = true;
+                                    return;
+                                }
+                                const previous = event.key === Qt.Key_Left || (ctrl && event.key === Qt.Key_P);
+                                const next = event.key === Qt.Key_Right || (ctrl && event.key === Qt.Key_N);
+                                if (previous || next) {' \
           --replace-fail 'if (event.key === Qt.Key_Left) {' 'if (previous) {'
       '';
     });

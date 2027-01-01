@@ -399,6 +399,7 @@ are unchanged.
 | `Super+W` | Toggle DMS workspace overview (G14 only) |
 | `Ctrl+N` | Focus the next workspace in the overview (G14 only) |
 | `Ctrl+P` | Focus the previous workspace in the overview (G14 only) |
+| `Enter` or `Ctrl+M` | Close the overview and stay on the selected workspace (G14 only) |
 | Three-finger horizontal swipe | Switch workspaces (G14 only) |
 | `Super+Tab` | Next existing workspace |
 | `Super+Shift+Tab` | Previous existing workspace |
