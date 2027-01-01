@@ -228,13 +228,20 @@ configuration. See [Shortcuts](#shortcuts) for the complete binding list.
 
 ### G14 desktop
 
-[Dux Modular Shell](https://duxlabs.dev/docs/dms/overview) (DMS) starts with
-Hyprland. After applying this change with `./apply-g14.sh dms`, save your work,
-log out and start a fresh Hyprland session. A reload alone leaves the previous
-bar and notification daemon running.
+[Dux Modular Shell](https://duxlabs.dev/docs/dms/overview) (DMS) provides the
+G14 login screen through [Dux Greeter](https://github.com/duxlabs-dev/dux-greeter)
+(`dms-greeter`). Before login, greetd launches the greeter under Hyprland
+using the primary user's DMS settings, colours and wallpaper when available.
+After login, DMS starts with the Hyprland desktop. UTM keeps LightDM.
+
+The [G14 desktop module](hosts/g14/desktop.nix) replaces LightDM with greetd.
+Save your work before switching display managers. To make the change on the
+next boot, run `sudo nixos-rebuild boot --flake .#g14` and reboot. If login
+fails, select the previous NixOS generation in the boot menu.
 
 | Function | Provider on G14 | Shortcut or access |
 | --- | --- | --- |
+| Login screen | DMS Greeter via greetd | At startup and after logout |
 | Window placement, focus and workspaces | Hyprland | `Super+H/J/K/L`, `Super+1–9` or `Super+0`, [window controls](#windows-and-layout) |
 | Workspace overview | DMS Hyprland overview | `Super+Ctrl+Up` |
 | Switch desktops | Hyprland | Three-finger horizontal swipe or `Super+Tab` / `Super+Shift+Tab` |
@@ -314,6 +321,9 @@ Shift unless it is explicitly listed. Shortcuts apply to both hosts unless a hos
 The [G14 desktop table](#g14-desktop) groups the same bindings by function.
 
 ### Applications and session
+
+On G14, DMS Greeter appears automatically at startup and after logout.
+It has no dedicated shortcut. `Super+Alt+L` locks the current session.
 
 Bun and Node.js are command-line tools on both hosts. Neither has a configured shortcut.
 

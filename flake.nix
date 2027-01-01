@@ -6,6 +6,12 @@
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    dms-greeter = {
+      url = "github:duxlabs-dev/dux-greeter/v2.2.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dank-qml-common.follows = "dms/dank-qml-common";
+      inputs.dux-qt-runtime.follows = "dms/dux-qt-runtime";
+    };
     codex-desktop-linux = {
       url = "github:ilysenko/codex-desktop-linux";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,13 +25,13 @@
     librewolf-nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   };
 
-  outputs = { dms, codex-desktop-linux, nixpkgs, javascript-nixpkgs, immich-nixpkgs, chromium-nixpkgs, librewolf-nixpkgs, ... }:
+  outputs = { dms, dms-greeter, codex-desktop-linux, nixpkgs, javascript-nixpkgs, immich-nixpkgs, chromium-nixpkgs, librewolf-nixpkgs, ... }:
     let
       mkHost = nixpkgsInput: system: configuration: nixpkgsInput.lib.nixosSystem {
         inherit system;
         modules = [ configuration ];
         specialArgs = {
-          inherit dms codex-desktop-linux;
+          inherit dms dms-greeter codex-desktop-linux;
           primaryUser = {
             name = "dan";
             email = "danielfisher@outlook.com";

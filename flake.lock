@@ -77,6 +77,35 @@
         "type": "github"
       }
     },
+    "dms-greeter": {
+      "inputs": {
+        "dank-qml-common": [
+          "dms",
+          "dank-qml-common"
+        ],
+        "dux-qt-runtime": [
+          "dms",
+          "dux-qt-runtime"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798598966,
+        "narHash": "sha256-C9GJlKdzWaq83J5NmKL09hO3+iKEeMefQKlQyYAn94g=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-greeter",
+        "rev": "379c88129602dec114b930d86d9d78d558eac46e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "ref": "v2.2.2",
+        "repo": "dux-greeter",
+        "type": "github"
+      }
+    },
     "dux-qt-runtime": {
       "inputs": {
         "nixpkgs": [
@@ -201,6 +230,7 @@
         "chromium-nixpkgs": "chromium-nixpkgs",
         "codex-desktop-linux": "codex-desktop-linux",
         "dms": "dms",
+        "dms-greeter": "dms-greeter",
         "immich-nixpkgs": "immich-nixpkgs",
         "javascript-nixpkgs": "javascript-nixpkgs",
         "librewolf-nixpkgs": "librewolf-nixpkgs",

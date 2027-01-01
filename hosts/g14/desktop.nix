@@ -1,7 +1,17 @@
-{ config, dms, pkgs, primaryUser, ... }:
+{ config, dms, dms-greeter, pkgs, primaryUser, ... }:
 
 {
-  imports = [ dms.nixosModules.default ];
+  imports = [
+    dms.nixosModules.default
+    dms-greeter.nixosModules.default
+  ];
+
+  services.xserver.displayManager.lightdm.enable = false;
+  programs.dms-greeter = {
+    enable = true;
+    compositor.name = "hyprland";
+    configHome = config.users.users.${primaryUser.name}.home;
+  };
 
   programs.dank-material-shell.enable = true;
   fonts.packages = [ pkgs.noto-fonts-color-emoji ];
