@@ -50,7 +50,7 @@ package uses OpenAI's signed Linux application payload.
 Both hosts use the `codex-desktop-linux` input pinned in `flake.lock`. Run
 `nix flake update codex-desktop-linux` to update the desktop app independently.
 
-The G14 pins Codex CLI 0.178.0 in `packages/codex-cli.nix`. To update it,
+The G14 pins Codex CLI 0.180.0 in `packages/codex-cli.nix`. To update it,
 change the version and archive hash together. The package checks the installed
 CLI version during the build. The VM uses the CLI from Nixpkgs.
 
@@ -115,12 +115,11 @@ so use the targeted commands above for browser-only updates. Nix documents
 
 ## Rider
 
-Both hosts install Rider 2026.3.0.2 using `packages/rider.nix`. This pins the
+Both hosts install Rider 2026.3.2.1 using `packages/rider.nix`. This pins the
 official JetBrains Linux downloads and checksums independently of the system
 Nixpkgs revision while retaining Nixpkgs' Rider packaging and runtime setup.
-The optional native Microsoft authentication broker is unavailable: it requires
-WebKitGTK 4.0, which this Nixpkgs pin no longer provides. Authentication flows
-that require that broker are not supported by this package.
+The native Microsoft authentication broker now links against WebKitGTK 4.1
+and libsoup 3.
 To update Rider, change its version, build number and both architecture hashes
 in that file using the
 [JetBrains release API](https://data.services.jetbrains.com/products/releases?code=RD&latest=true&type=release).

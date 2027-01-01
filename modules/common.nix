@@ -3,23 +3,25 @@
 let
   napNvim = pkgs.vimUtils.buildVimPlugin {
     pname = "nap.nvim";
-    version = "98037cff";
+    version = "31cad2b5";
     src = pkgs.fetchFromGitHub {
       owner = "liangxianzhe";
       repo = "nap.nvim";
-      rev = "98037cff509a12412cf8f32d1b12a9fdcad558ad";
-      hash = "sha256-Qt3eZM8sBpQh8vOFhqa8k+xO+ey1TXQNzXdgfr6qkS0=";
+      rev = "31cad2b5d2ff4ee3fbeb855b9edb5921fa54be2a";
+      hash = "sha256-k+iaj7LgQzO/H0u+p9djKdH8dkFgZ5ZckhDuOMjcmvY=";
     };
   };
-  # The release tag's archive no longer matches the hash in pinned Nixpkgs.
-  copilotLua = pkgs.vimPlugins.copilot-lua.overrideAttrs {
+  # Pin the release commit independently of the Nixpkgs plugin version.
+  copilotLua = pkgs.vimPlugins.copilot-lua.overrideAttrs (final: _: {
+    version = "3.2.12";
+    name = "vimplugin-copilot.lua-${final.version}";
     src = pkgs.fetchFromGitHub {
       owner = "zbirenbaum";
       repo = "copilot.lua";
-      rev = "b1482409cefe8b201f89122c682189fabf0436da";
-      hash = "sha256-05f76OeWBlFmlUh90tH4XMMKfNI1jnhuIJDqYPPQokA=";
+      rev = "7eb62241188f9145a7e39fe8d1624c8c68c5bcda";
+      hash = "sha256-k/DPT9V5UWJRMfJEHBeuv9+LqJoNHFEUVNiAfXnZzZE=";
     };
-  };
+  });
   filesApp = pkgs.writeShellApplication {
     name = "files-app";
     runtimeInputs = [ pkgs.nautilus ];
